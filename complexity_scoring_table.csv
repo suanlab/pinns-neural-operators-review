@@ -1,0 +1,6 @@
+score,nonlinearity_coupling,multiscale_spectral
+1,Linear scalar PDE; no nonlinear source; no cross-field coupling,Smooth low-frequency solution; no sharp gradients or boundary layers
+2,Mild nonlinearity or weak coefficient variation; effectively single-field dynamics,Moderate gradients; one dominant scale with limited stiffness
+3,Clear nonlinear transport/reaction term or modest field coupling,Several active scales; localized steep fronts or moderate oscillation
+4,"Strong nonlinear interaction, stiff source terms, or discontinuity formation","Pronounced multiscale structure, shocks, or rapidly varying oscillations"
+5,Fully coupled multivariate nonlinear system with constraints or saddle structure,"Turbulence-like spectra, very high wavenumber content, or dense cross-scale interactions"

@@ -1,0 +1,16 @@
+{
+  "pinn_iters": 8000,
+  "pinn_colloc": 4096,
+  "pinn_bc": 512,
+  "op_epochs": 300,
+  "op_batch": 20,
+  "n_train": 120,
+  "n_train_small": 30,
+  "n_test": 30,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "lr": 0.001
+}

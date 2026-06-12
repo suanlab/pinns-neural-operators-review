@@ -1,0 +1,61 @@
+category,bibtex_key,year,title,venue
+Classical PINN & Foundations,Raissi2019PINN,2019,Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,Journal of Computational Physics
+Classical PINN & Foundations,Karniadakis2021PIML,2021,Physics-informed machine learning,Nature Reviews Physics
+Classical PINN & Foundations,Han2018HighDimPDE,2018,Solving high-dimensional partial differential equations using deep learning,Proceedings of the National Academy of Sciences
+Classical PINN & Foundations,Baydin2017ADSurvey,2018,Automatic differentiation in machine learning: A survey,Journal of Machine Learning Research
+Classical PINN & Foundations,Cuomo2022SurveyPINN,2022,Scientific machine learning through physics--informed neural networks: Where we are and what{\textquoteright,Journal of Scientific Computing
+Classical PINN & Foundations,Blechschmidt2021ThreeWays,2021,Three ways to solve partial differential equations with neural networks---A review,GAMM-Mitteilungen
+Classical PINN & Foundations,DeRyck2024ActaNumericaPINN,2024,Numerical analysis of physics-informed neural networks and related models,Acta Numerica
+Classical PINN & Foundations,Grossmann2024PINNBeatFEM,2024,Can physics-informed neural networks beat the finite element method?,IMA Journal of Applied Mathematics
+Classical PINN & Foundations,Michoski2020SolvingDEsDNN,2020,Solving differential equations using deep neural networks,Neurocomputing
+Classical PINN & Foundations,Rackauckas2020UDE,2020,Universal differential equations for scientific machine learning,arXiv preprint arXiv:2001.04385
+Classical PINN & Foundations,Farea2024UnderstandingPINN,2024,"Understanding physics-informed neural networks: Techniques, applications, trends, and challenges",AI
+Classical PINN & Foundations,Ren2025PINNEvolutionReview,2025,"Physics-informed neural networks: A review of methodological evolution, theoretical foundations, and interdisciplinary frontiers",Applied Sciences
+Domain Decomposition,Jagtap2020XPINNs,2020,Extended physics-informed neural networks (XPINNs): A generalized space-time domain decomposition based deep learning framework for nonlinear partial differential equations,Communications in Computational Physics
+Domain Decomposition,Shukla2021ParallelPINNs,2021,Parallel physics-informed neural networks via domain decomposition,Journal of Computational Physics
+Domain Decomposition,Moseley2023FBPINN,2023,Finite basis physics-informed neural networks (FBPINNs): A scalable domain decomposition approach for solving differential equations,Advances in Computational Mathematics
+Domain Decomposition,Kharazmi2021hpVPINN,2021,hp-VPINNs: Variational physics-informed neural networks with domain decomposition,Computer Methods in Applied Mechanics and Engineering
+Domain Decomposition,Hu2024TACTICs,2024,Tackling the curse of dimensionality with physics-informed neural networks,Neural Networks
+Domain Decomposition,Dolean2024MultilevelDDMPINNs,2024,Multilevel domain decomposition-based architectures for physics-informed neural networks,Computer Methods in Applied Mechanics and Engineering
+Domain Decomposition,Howard2023LocalNetworkDecomposition,2023,Stacked networks improve physics-informed training: applications to neural networks and deep operator networks,arXiv preprint arXiv:2311.06483
+Domain Decomposition,Heinlein2024DDMPINNReview,2024,A review of domain decomposition methods for physics-informed neural networks,arXiv preprint arXiv:2408.00477
+Weak/Variational Forms,Kharazmi2019VPINN,2021,Variational physics-informed neural networks for solving partial differential equations,Computer Methods in Applied Mechanics and Engineering
+Weak/Variational Forms,Shang2022DeepPetrovGalerkin,2022,Deep Petrov--Galerkin method for solving partial differential equations,arXiv preprint arXiv:2201.12995
+Weak/Variational Forms,Berrone2022VPINNInterface,2022,Variational physics informed neural networks: the role of quadratures and test functions,Journal of Scientific Computing
+Weak/Variational Forms,KhodayiMehr2020VarNet,2020,VarNet: Variational neural networks for the solution of partial differential equations,Proceedings of Machine Learning Research
+Weak/Variational Forms,Zang2020WeakAdversarialPINN,2020,Weak adversarial networks for high-dimensional partial differential equations,Journal of Computational Physics
+Weak/Variational Forms,Samaniego2020EnergyPINN,2020,An energy approach to the solution of partial differential equations in computational mechanics via machine learning,Computer Methods in Applied Mechanics and Engineering
+Optimization & Training,Wang2021GradFlowPathologies,2021,Understanding and mitigating gradient flow pathologies in physics-informed neural networks,SIAM Journal on Scientific Computing
+Optimization & Training,Wang2022NTKPerspective,2022,When and why PINNs fail to train: A neural tangent kernel perspective,Journal of Computational Physics
+Optimization & Training,Wang2023BestPracticesPINNs,2023,An expert's guide to training physics-informed neural networks,arXiv preprint arXiv:2308.08468
+Optimization & Training,Krishnapriyan2021FailureModes,2021,Characterizing possible failure modes in physics-informed neural networks,Advances in Neural Information Processing Systems
+Optimization & Training,Xiang2022SelfAdaptiveLossBalancedPINN,2022,Self-adaptive loss balanced physics-informed neural networks,Neurocomputing
+Optimization & Training,McClenny2023SelfAdaptivePINN,2023,Self-adaptive physics-informed neural networks,Journal of Computational Physics
+Optimization & Training,Hwang2024DualConeGD,2024,Dual cone gradient descent for training physics-informed neural networks,Advances in Neural Information Processing Systems
+Optimization & Training,Niessen2025NonAsymptoticPGD,2025,Non-Asymptotic Analysis of Projected Gradient Descent for Physics-Informed Neural Networks,arXiv preprint arXiv:2505.07311
+Optimization & Training,Gao2023GlobalOptimaPINN,2023,Gradient descent finds the global optima of two-layer physics-informed neural networks,Proceedings of ICML
+Optimization & Training,Son2023ALPINNs,2023,Enhanced physics-informed neural networks with augmented Lagrangian relaxation method (AL-PINNs),Neurocomputing
+Spectral & Multiscale,Rahaman2019SpectralBias,2019,On the spectral bias of neural networks,Proceedings of ICML
+Spectral & Multiscale,Tancik2020FourierFeatures,2020,Fourier features let networks learn high-frequency functions in low-dimensional domains,Advances in Neural Information Processing Systems
+Spectral & Multiscale,Sitzmann2020SIREN,2020,Implicit neural representations with periodic activation functions,Advances in Neural Information Processing Systems
+Spectral & Multiscale,Seroussi2024KernelTaskAlignment,2024,Spectral-bias and kernel-task alignment in physically informed neural networks,Machine Learning: Science and Technology
+Spectral & Multiscale,Liu2024MultiscalePINN,2024,Multi-scale physics-informed neural networks for solving high-frequency and multi-scale PDEs,Journal of Computational Physics
+Spectral & Multiscale,Wang2024MultiscaleActivation,2024,Multi-scale neural network for learning high-frequency functions,arXiv preprint arXiv:2404.07284
+Spectral & Multiscale,Cho2024SeparablePINN,2024,Separable physics-informed neural networks,Advances in Neural Information Processing Systems
+Spectral & Multiscale,Wong2024LearningActivations,2024,Learning specialized activation functions for physics-informed neural networks,Communications in Nonlinear Science and Numerical Simulation
+Sampling Strategies,Daw2022SamplingImportance,2022,Rethinking the importance of sampling in physics-informed neural networks,arXiv preprint arXiv:2207.02338
+Sampling Strategies,Wu2023AdaptiveSamplingStudy,2023,A comprehensive study of non-adaptive and residual-based adaptive sampling for physics-informed neural networks,Computer Methods in Applied Mechanics and Engineering
+Sampling Strategies,Lu2021DeepXDE,2021,DeepXDE: A deep learning library for solving differential equations,SIAM Review
+Sampling Strategies,Nabian2021ImportanceSamplingPINN,2021,Efficient training of physics-informed neural networks via importance sampling,Computer-Aided Civil and Infrastructure Engineering
+Sampling Strategies,Gu2021SelectNet,2021,{SelectNet,Journal of Computational Physics
+Neural Operators,Lu2021DeepONetNatureMI,2021,Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators,Nature Machine Intelligence
+Neural Operators,Kovachki2023NeuralOperatorJMLR,2023,Neural operator: Learning maps between function spaces with applications to PDEs,Journal of Machine Learning Research
+Neural Operators,Li2024PINO,2024,Physics-informed neural operator for learning partial differential equations,ACM/IMS Journal of Data Science
+Neural Operators,Cao2021ChooseTransformer,2021,Choose a transformer: Fourier or Galerkin,Advances in Neural Information Processing Systems
+Neural Operators,Wen2022FCPINO,2023,Real-time high-resolution CO2 geological storage prediction using nested Fourier neural operators,Energy \& Environmental Science
+Neural Operators,Wang2024LNO,2024,Latent neural operator for solving forward and inverse PDE problems,arXiv preprint arXiv:2406.03923
+Neural Operators,Eshaghi2025VINO,2025,Variational Physics-Informed Neural Operator for solving partial differential equations,Computer Methods in Applied Mechanics and Engineering
+Neural Operators,Luo2024Transolver,2024,Transolver: A fast transformer solver for {PDEs,
+Benchmarks & Evaluation,Hao2024PINNacleBenchmark,2024,Pinnacle: A comprehensive benchmark of physics-informed neural networks for solving PDEs,Advances in Neural Information Processing Systems
+Benchmarks & Evaluation,Takamoto2022PDEBench,2022,PDEBench: An extensive benchmark for scientific machine learning,Advances in Neural Information Processing Systems
+Benchmarks & Evaluation,Thiyagalingam2022SciMLBenchmarks,2022,Scientific machine learning benchmarks,Nature Reviews Physics
