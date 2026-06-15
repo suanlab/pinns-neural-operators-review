@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 benchmark_full_run.log
 .omc/
+benchmark_full_run.log

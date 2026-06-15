@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this repository or the review it accompanies, please cite the article."
+title: "Physics-Informed Neural Networks and Neural Operators for PDEs: A Review of Architectures, Training Pathologies, and Method Selection"
+type: article
+authors:
+  - family-names: Kim
+    given-names: Namhyeon
+    affiliation: "Department of Computer Science, Semyung University, Jecheon, Republic of Korea"
+  - family-names: Toshpulatov
+    given-names: Mukhiddin
+  - family-names: Lee
+    given-names: Suan
+    affiliation: "Department of Computer Science, Semyung University, Jecheon, Republic of Korea"
+    email: suanlee@semyung.ac.kr
+abstract: >-
+  A review organizing the physics-informed neural network (PINN) and neural
+  operator literature for solving partial differential equations. It introduces a
+  two-dimensional taxonomy separating representation level (solution-level vs.
+  operator-level) from training paradigm (data-driven vs. physics-informed),
+  relates training pathologies to PDE properties through a PDE Complexity Matrix,
+  and provides standardized evaluation recommendations with a reproducible
+  proof-of-concept benchmark. The synthesis combines a 60-study PRISMA-screened
+  core set with a 155-paper contextual corpus.
+keywords:
+  - physics-informed neural networks
+  - neural operators
+  - partial differential equations
+  - scientific machine learning
+  - operator learning
+  - training pathologies
+license: MIT
+repository-code: "https://github.com/suanlab/pinns-neural-operators-review"

@@ -1,3 +1,8 @@
+# Core benchmark (benchmark_suite.py)
 numpy>=1.26
 scipy>=1.11
 torch>=2.2
+
+# Figure generation (make_figures.py)
+matplotlib>=3.7
+pandas>=2.0
