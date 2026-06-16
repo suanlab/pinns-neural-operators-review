@@ -11,19 +11,25 @@ large-scale ranking (use PDEBench / PINNacle for that).
 
 | File | Description |
 |---|---|
-| `benchmark_suite.py` | Full benchmark (problems, methods, training, metrics) |
-| `make_figures.py` | Generates the figures in `figures/` from the results CSV |
-| `benchmark_config.json` | Exact budget configuration of the reported run |
-| `benchmark_results.csv` | Raw results reported in the paper (Table 20) |
-| `figures/` | Generated plots |
+| `benchmark_suite.py` | Core benchmark (problems, methods, training, metrics) |
+| `make_figures.py` | Generates the core-benchmark figures from `benchmark_results.csv` |
+| `experiments.py` | Four extended comparative experiments (resolution transfer, OOD, data efficiency, spectral bias) |
+| `make_experiment_figures.py` | Generates the extended-experiment figures from `exp*.csv` |
+| `benchmark_config.json` | Exact budget configuration of the reported core run |
+| `benchmark_results.csv` | Raw core results (paper Table 20) |
+| `exp1_resolution.csv`, `exp2_ood.csv`, `exp3_data_efficiency.csv`, `exp4_spectral_bias.csv` | Raw extended-experiment results (paper §8.6) |
+| `figures/` | Generated plots (core + extended) |
 
 ## Reproduce
 
 ```bash
-pip install -r ../requirements.txt          # numpy, scipy, torch
-python benchmark_suite.py                    # full run: ~50 min on an RTX 3060, CPU also works
+pip install -r ../requirements.txt          # numpy, scipy, torch, matplotlib, pandas
+python benchmark_suite.py                    # core run: ~50 min on an RTX 3060, CPU also works
+python make_figures.py                       # core figures from benchmark_results.csv
+python experiments.py                        # 4 extended experiments (§8.6): ~90 min on RTX 3060
+python make_experiment_figures.py            # extended-experiment figures from exp*.csv
 python benchmark_suite.py --smoke            # quick pipeline check (~1 min)
-python make_figures.py                       # regenerate figures from benchmark_results.csv
+python experiments.py --smoke               # quick pipeline check (~1 min)
 ```
 
 Runs on GPU if available, otherwise CPU. Built-in sanity checks validate the

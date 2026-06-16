@@ -3,3 +3,4 @@ __pycache__/
 benchmark_full_run.log
 .omc/
 benchmark_full_run.log
+experiments_run.log

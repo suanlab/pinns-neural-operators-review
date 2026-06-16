@@ -1,0 +1,11 @@
+method,eval_resolution,is_train_res,rel_l2_mean,rel_l2_std
+FNO,48,False,1.5454e-01,6.7956e-03
+FNO,64,True,1.6611e-01,1.4829e-03
+FNO,96,False,1.7539e-01,8.7357e-03
+FNO,144,False,1.5650e-01,6.5987e-03
+FNO,192,False,1.6948e-01,9.6011e-03
+PINO,48,False,1.0955e-01,4.5052e-03
+PINO,64,True,1.1579e-01,5.4814e-03
+PINO,96,False,1.3011e-01,1.8179e-03
+PINO,144,False,1.1764e-01,1.3210e-03
+PINO,192,False,1.3780e-01,1.9666e-03

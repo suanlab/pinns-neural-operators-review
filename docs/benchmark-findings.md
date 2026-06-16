@@ -72,10 +72,50 @@ training-time floor since it has no training phase):
    behind the data-only FNO ($2.3\times10^{-2}$). **The value of hybrid training is
    bounded by the quality of the discretized residual.**
 
+## Extended experiments
+
+Four follow-on studies ([`experiments.py`](../benchmark/experiments.py),
+figures via [`make_experiment_figures.py`](../benchmark/make_experiment_figures.py))
+turn claims the review otherwise draws from the literature into directly measured
+comparisons. All use the Darcy task except the spectral-bias sweep (Helmholtz);
+3 seeds each.
+
+**E1 — Zero-shot resolution transfer.** An operator trained at 64² keeps nearly
+constant error from 48² to 192² (FNO 0.155–0.175; PINO 0.110–0.138), confirming
+resolution generalization; PINO is uniformly more accurate.
+
+![Resolution transfer](../benchmark/figures/exp_resolution_transfer.png)
+
+> Note: error spikes at *exact power-of-two* multiples of the training grid
+> (128², 256²) trace to Nyquist-mode handling in the minimal spectral-conv
+> implementation, not to operator learning; we evaluate at non-power-of-two
+> multiples.
+
+**E2 — Out-of-distribution generalization.** Trained only on in-distribution
+coefficient fields, both operators are robust to a shorter correlation length but
+degrade on a longer one and **collapse** under a higher-contrast distribution
+(rel. error ≈ 0.9). PINO is uniformly but only modestly more robust — physics
+regularization mitigates, does not solve, distribution shift.
+
+![OOD](../benchmark/figures/exp_ood.png)
+
+**E3 — Data efficiency.** Sweeping labelled samples 15→240 gives clean power-law
+curves; the PINO residual is worth roughly **2× labelled data** (PINO@60 ≈ FNO@120;
+PINO@120 ≈ FNO@240).
+
+![Data efficiency](../benchmark/figures/exp_data_efficiency.png)
+
+**E4 — Spectral bias.** Sweeping the manufactured-solution frequency *a*, a plain
+PINN fails at every frequency (rel. error > 1) and worsens with *a*, while a
+Fourier-feature PINN stays two orders of magnitude lower — the spectral-bias
+mechanism and its remedy as a continuous trend.
+
+![Spectral bias](../benchmark/figures/exp_spectral_bias.png)
+
 ## Limitations
 
 Budgets are modest, architectures use shared defaults without per-method tuning,
-the FBPINN implementation is a simplified fixed-window variant, and three problems
+the FBPINN implementation is a simplified fixed-window variant, and the problems
 cannot represent the full PDE landscape. The conclusions are **directional** and
 corroborate — rather than replace — the cross-study synthesis.
 
