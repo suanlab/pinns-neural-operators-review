@@ -1,18 +1,18 @@
 problem,method,rel_l2_mean,rel_l2_std,train_s,infer_s,residual_evals,params,peak_mem_mb,note
-Burgers,Classical FD,2.6752e-02,0.0e+00,0.23,0.23258,0.000e+00,0,0,"FD 256, RK45, single instance"
-Burgers,PINN,8.9813e-02,3.7e-02,95.31,0.00128,3.277e+07,12737,57,single instance
-Burgers,FBPINN-lite,2.1952e-01,9.7e-02,142.91,0.00087,3.277e+07,4740,63,single instance
-Burgers,FNO (120 lab.),1.9348e-02,2.6e-03,23.47,0.00352,0.000e+00,299073,142,"operator task: u0 -> u(x,t)"
-Burgers,FNO (30 lab.),2.2572e-02,1.5e-03,22.01,0.00373,0.000e+00,299073,138,"operator task: u0 -> u(x,t)"
-Burgers,DeepONet (120 lab.),1.2450e-01,5.0e-03,7.08,0.00051,0.000e+00,66433,27,"operator task: u0 -> u(x,t)"
-Burgers,PINO (30 lab.+res),1.9498e-01,4.1e-02,45.21,0.00348,1.089e+08,299073,231,"operator task: u0 -> u(x,t)"
-Darcy,Classical FD,1.7687e-02,0.0e+00,0.01,0.00878,0.000e+00,0,17,FD 64^2 vs 253^2 reference
-Darcy,PINN,7.5525e-01,1.7e-02,105.26,0.00036,3.277e+07,12737,79,single instance
-Darcy,FNO (120 lab.),1.7996e-01,9.4e-03,23.02,0.00347,0.000e+00,335937,166,operator task: a -> u
-Darcy,FNO (30 lab.),2.9117e-01,2.0e-02,23.12,0.00354,0.000e+00,335937,165,operator task: a -> u
-Darcy,DeepONet (120 lab.),4.5769e-01,1.5e-02,7.22,0.00061,0.000e+00,82817,29,operator task: a -> u
-Darcy,PINO (30 lab.+res),1.9402e-01,4.5e-03,49.15,0.00374,1.384e+08,335937,278,operator task: a -> u
-Helmholtz,Classical FD,7.3859e-03,0.0e+00,0.04,0.04208,0.000e+00,0,16,FD 128^2 vs analytic
-Helmholtz,PINN,3.5353e+00,1.3e+00,106.47,0.00069,3.277e+07,12737,80,single instance
-Helmholtz,FF-PINN,2.4864e-02,6.5e-03,146.44,0.00099,3.277e+07,13889,84,single instance
-Helmholtz,FBPINN-lite,2.6005e+00,7.7e-01,183.91,0.00117,3.277e+07,5392,174,single instance
+Burgers,Classical FD,2.6752e-02,0.0e+00,0.27,0.27068,0.000e+00,0,0,"FD 256, RK45, single instance"
+Burgers,PINN,8.9813e-02,3.7e-02,101.21,0.00131,3.277e+07,12737,57,single instance
+Burgers,FBPINN-lite,2.1952e-01,9.7e-02,169.28,0.00100,3.277e+07,4740,63,single instance
+Burgers,FNO (120 lab.),1.2704e-02,6.5e-04,25.67,0.00387,0.000e+00,299073,169,"operator task: u0 -> u(x,t)"
+Burgers,FNO (30 lab.),1.4055e-02,9.2e-04,25.28,0.00402,0.000e+00,299073,164,"operator task: u0 -> u(x,t)"
+Burgers,DeepONet (120 lab.),1.2450e-01,5.0e-03,7.75,0.00057,0.000e+00,66433,27,"operator task: u0 -> u(x,t)"
+Burgers,PINO (30 lab.+res),1.2421e-01,2.1e-03,52.83,0.00478,1.089e+08,299073,279,"operator task: u0 -> u(x,t)"
+Darcy,Classical FD,1.7687e-02,0.0e+00,0.01,0.00871,0.000e+00,0,17,FD 64^2 vs 253^2 reference
+Darcy,PINN,7.5525e-01,1.7e-02,119.38,0.00035,3.277e+07,12737,79,single instance
+Darcy,FNO (120 lab.),1.5869e-01,8.0e-03,26.93,0.00360,0.000e+00,335937,201,operator task: a -> u
+Darcy,FNO (30 lab.),2.6607e-01,6.8e-03,29.25,0.00388,0.000e+00,335937,200,operator task: a -> u
+Darcy,DeepONet (120 lab.),4.5769e-01,1.5e-02,7.60,0.00052,0.000e+00,82817,29,operator task: a -> u
+Darcy,PINO (30 lab.+res),1.8744e-01,1.1e-02,56.65,0.00367,1.384e+08,335937,343,operator task: a -> u
+Helmholtz,Classical FD,7.3859e-03,0.0e+00,0.04,0.04311,0.000e+00,0,16,FD 128^2 vs analytic
+Helmholtz,PINN,3.5353e+00,1.3e+00,108.52,0.00066,3.277e+07,12737,80,single instance
+Helmholtz,FF-PINN,2.4864e-02,6.5e-03,142.61,0.00101,3.277e+07,13889,84,single instance
+Helmholtz,FBPINN-lite,2.6005e+00,7.7e-01,188.48,0.00117,3.277e+07,5392,174,single instance

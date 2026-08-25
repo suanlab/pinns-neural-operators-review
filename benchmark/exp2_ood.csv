@@ -1,9 +1,9 @@
 method,test_distribution,rel_l2_mean,rel_l2_std
-FNO,in-distribution,1.5827e-01,6.7786e-03
-FNO,rougher (corr/2),1.6075e-01,8.8743e-03
-FNO,smoother (corr*2),2.8232e-01,1.3880e-02
-FNO,high-contrast (x2),9.3314e-01,2.5135e-02
-PINO,in-distribution,1.2075e-01,3.8361e-03
-PINO,rougher (corr/2),1.2087e-01,6.7817e-03
-PINO,smoother (corr*2),2.3436e-01,1.8376e-02
-PINO,high-contrast (x2),8.9032e-01,5.2417e-02
+FNO,in-distribution,1.5065e-01,4.5593e-03
+FNO,rougher (corr/2),1.6914e-01,1.3814e-02
+FNO,smoother (corr*2),2.7125e-01,7.7946e-03
+FNO,high-contrast (x2),9.1355e-01,2.8680e-02
+PINO,in-distribution,1.1638e-01,3.0643e-03
+PINO,rougher (corr/2),1.3926e-01,1.0408e-02
+PINO,smoother (corr*2),2.3982e-01,1.4865e-02
+PINO,high-contrast (x2),9.0321e-01,4.4471e-02

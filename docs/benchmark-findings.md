@@ -81,15 +81,18 @@ comparisons. All use the Darcy task except the spectral-bias sweep (Helmholtz);
 3 seeds each.
 
 **E1 — Zero-shot resolution transfer.** An operator trained at 64² keeps nearly
-constant error from 48² to 192² (FNO 0.155–0.175; PINO 0.110–0.138), confirming
+constant error across the **complete sweep 48²–256², including the power-of-two
+multiples 128² and 256²** (FNO 0.141–0.162; PINO 0.108–0.133), confirming
 resolution generalization; PINO is uniformly more accurate.
 
 ![Resolution transfer](../benchmark/figures/exp_resolution_transfer.png)
 
-> Note: error spikes at *exact power-of-two* multiples of the training grid
-> (128², 256²) trace to Nyquist-mode handling in the minimal spectral-conv
-> implementation, not to operator learning; we evaluate at non-power-of-two
-> multiples.
+> Note: an earlier version of the minimal FNO showed error spikes exactly at
+> power-of-two multiples of the training grid. `diag_nyquist.py` traced these to
+> spurious near-Nyquist output caused by FFTs on non-periodic inputs without
+> domain padding; adding the standard padding remedy (1/8 pad + crop, as in the
+> reference FNO code) eliminates the artifact entirely (128²: 0.47→0.16, 256²:
+> 0.50→0.16; see `diag_fix.py`). All results use the corrected model.
 
 **E2 — Out-of-distribution generalization.** Trained only on in-distribution
 coefficient fields, both operators are robust to a shorter correlation length but
@@ -100,7 +103,7 @@ regularization mitigates, does not solve, distribution shift.
 ![OOD](../benchmark/figures/exp_ood.png)
 
 **E3 — Data efficiency.** Sweeping labelled samples 15→240 gives clean power-law
-curves; the PINO residual is worth roughly **2× labelled data** (PINO@60 ≈ FNO@120;
+curves; the PINO residual is worth roughly **2× labelled data** (PINO@60 = 0.169 ≈ FNO@120 = 0.166;
 PINO@120 ≈ FNO@240).
 
 ![Data efficiency](../benchmark/figures/exp_data_efficiency.png)

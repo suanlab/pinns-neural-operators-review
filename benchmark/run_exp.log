@@ -1,0 +1,42 @@
+device=cuda, smoke=False
+
+=== E1: Resolution transfer (Darcy, train@64) ===
+  E1 FNO   eval@ 48 (transfer): 1.409e-01 +/- 4.4e-03
+  E1 FNO   eval@ 64 (train): 1.535e-01 +/- 7.0e-03
+  E1 FNO   eval@ 96 (transfer): 1.603e-01 +/- 5.1e-03
+  E1 FNO   eval@128 (transfer): 1.561e-01 +/- 3.9e-03
+  E1 FNO   eval@192 (transfer): 1.620e-01 +/- 3.8e-03
+  E1 FNO   eval@256 (transfer): 1.560e-01 +/- 4.4e-03
+  E1 PINO  eval@ 48 (transfer): 1.084e-01 +/- 5.4e-03
+  E1 PINO  eval@ 64 (train): 1.150e-01 +/- 7.2e-03
+  E1 PINO  eval@ 96 (transfer): 1.295e-01 +/- 4.8e-03
+  E1 PINO  eval@128 (transfer): 1.289e-01 +/- 4.0e-03
+  E1 PINO  eval@192 (transfer): 1.333e-01 +/- 9.8e-04
+  E1 PINO  eval@256 (transfer): 1.251e-01 +/- 4.0e-03
+  wrote exp1_resolution.csv
+
+=== E2: Out-of-distribution generalization (Darcy) ===
+  E2 FNO   in-distribution       : 1.506e-01 +/- 4.6e-03
+  E2 FNO   rougher (corr/2)      : 1.691e-01 +/- 1.4e-02
+  E2 FNO   smoother (corr*2)     : 2.712e-01 +/- 7.8e-03
+  E2 FNO   high-contrast (x2)    : 9.135e-01 +/- 2.9e-02
+  E2 PINO  in-distribution       : 1.164e-01 +/- 3.1e-03
+  E2 PINO  rougher (corr/2)      : 1.393e-01 +/- 1.0e-02
+  E2 PINO  smoother (corr*2)     : 2.398e-01 +/- 1.5e-02
+  E2 PINO  high-contrast (x2)    : 9.032e-01 +/- 4.4e-02
+  wrote exp2_ood.csv
+
+=== E3: Data-efficiency (Darcy) ===
+  E3 FNO   n=  15: 3.353e-01 +/- 3.3e-02
+  E3 FNO   n=  30: 3.081e-01 +/- 2.1e-02
+  E3 FNO   n=  60: 2.234e-01 +/- 1.2e-02
+  E3 FNO   n= 120: 1.660e-01 +/- 8.1e-03
+  E3 FNO   n= 240: 1.176e-01 +/- 4.6e-03
+  E3 PINO  n=  15: 2.813e-01 +/- 3.2e-02
+  E3 PINO  n=  30: 2.491e-01 +/- 2.4e-02
+  E3 PINO  n=  60: 1.687e-01 +/- 6.3e-03
+  E3 PINO  n= 120: 1.235e-01 +/- 2.8e-03
+  E3 PINO  n= 240: 1.081e-01 +/- 2.3e-02
+  wrote exp3_data_efficiency.csv
+
+Total wall time 24.5 min

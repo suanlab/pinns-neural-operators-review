@@ -283,7 +283,10 @@ def _write(name, header, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--only", default="e1,e2,e3,e4",
+                    help="comma list of experiments to run, e.g. e1,e3")
     args = ap.parse_args()
+    only = set(args.only.lower().split(","))
     torch.set_default_device(DEVICE)
     print(f"device={DEVICE}, smoke={args.smoke}")
 
@@ -295,24 +298,29 @@ def main():
         cfg4 = dict(a_list=[2, 4], iters=150, colloc=1024, bc_n=128, lr=1e-3)
     else:
         op = dict(n_train=120, n_test=40, epochs=300, batch=20, lr=1e-3)
-        # Resolutions avoid exact power-of-two multiples of the 64 training grid
-        # (128, 256), where the minimal spectral-conv implementation shows a
-        # Nyquist-mode artifact unrelated to operator learning (see paper note).
-        cfg1 = {**op, "res_list": [48, 64, 96, 144, 192]}
+        # Full sweep including exact power-of-two multiples (128, 256). The
+        # earlier near-Nyquist artifact at those resolutions was traced to the
+        # missing non-periodic domain padding and is fixed in FNO2d (see
+        # diag_nyquist.py / diag_fix.py).
+        cfg1 = {**op, "res_list": [48, 64, 96, 128, 192, 256]}
         cfg2 = {**op}
         cfg3 = {**op, "n_list": [15, 30, 60, 120, 240]}
         cfg4 = dict(a_list=[2, 4, 6, 8, 10], iters=8000, colloc=4096,
                     bc_n=512, lr=1e-3)
 
     t0 = time.perf_counter()
-    print("\n=== E1: Resolution transfer (Darcy, train@64) ===")
-    exp1_resolution(cfg1)
-    print("\n=== E2: Out-of-distribution generalization (Darcy) ===")
-    exp2_ood(cfg2)
-    print("\n=== E3: Data-efficiency (Darcy) ===")
-    exp3_data_efficiency(cfg3)
-    print("\n=== E4: Spectral-bias sweep (Helmholtz) ===")
-    exp4_spectral_bias(cfg4)
+    if "e1" in only:
+        print("\n=== E1: Resolution transfer (Darcy, train@64) ===")
+        exp1_resolution(cfg1)
+    if "e2" in only:
+        print("\n=== E2: Out-of-distribution generalization (Darcy) ===")
+        exp2_ood(cfg2)
+    if "e3" in only:
+        print("\n=== E3: Data-efficiency (Darcy) ===")
+        exp3_data_efficiency(cfg3)
+    if "e4" in only:
+        print("\n=== E4: Spectral-bias sweep (Helmholtz) ===")
+        exp4_spectral_bias(cfg4)
     print(f"\nTotal wall time {(time.perf_counter() - t0) / 60:.1f} min")
 
 

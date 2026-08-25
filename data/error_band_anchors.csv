@@ -1,0 +1,21 @@
+regime,method_family,band_rel_l2,anchor_codes,anchor_bibtex_keys,basis_note
+Smooth elliptic,Classical PINN,1e-3 to 1e-2,P; hp,Hao2024PINNacleBenchmark; Kharazmi2021hpVPINN,Vanilla-PINN relative-L2 values on Poisson/elliptic cases in the anchors' published results tables
+Smooth elliptic,XPINN/FBPINN,1e-4 to 1e-3,P; hp,Hao2024PINNacleBenchmark; Kharazmi2021hpVPINN,Decomposition/variational-variant values on elliptic cases in the anchors' published tables
+Smooth elliptic,FNO/DeepONet,1e-3 to 1e-2,F; D,Li2021FNO; Lu2022ComprehensiveComparison,Data-driven operator values on Darcy/elliptic operator tasks in the anchors' published tables
+Smooth elliptic,PINO,1e-4 to 1e-3,O,Li2024PINO,PINO values on Darcy in the anchor's published tables (single-anchor cell; weight accordingly)
+Parabolic,Classical PINN,1e-2 to 1e-1,P,Hao2024PINNacleBenchmark,Vanilla-PINN values on heat/diffusion cases in the anchor's published tables
+Parabolic,XPINN/FBPINN,1e-3 to 1e-2,P,Hao2024PINNacleBenchmark,Variant values on heat/diffusion cases in the anchor's published tables
+Parabolic,FNO/DeepONet,1e-3 to 1e-2,B; D,Takamoto2022PDEBench; Lu2022ComprehensiveComparison,Operator baselines on diffusion-type tasks in the anchors' published tables
+Parabolic,PINO,1e-3 to 1e-2,O,Li2024PINO,PINO parabolic-type operator values (single-anchor cell; weight accordingly)
+Nonlinear (Burgers),Classical PINN,1e-2 to 1e-1,P,Hao2024PINNacleBenchmark,Vanilla-PINN values on Burgers cases in the anchor's published tables
+Nonlinear (Burgers),XPINN/FBPINN,1e-3 to 1e-2,P; X,Hao2024PINNacleBenchmark; Jagtap2020XPINNs,Decomposition-variant values on Burgers-type cases in the anchors' published tables
+Nonlinear (Burgers),FNO/DeepONet,1e-2 to 1e-1,F; B,Li2021FNO; Takamoto2022PDEBench,Data-driven operator values on Burgers in the anchors' published tables
+Nonlinear (Burgers),PINO,1e-3 to 1e-2,O,Li2024PINO,PINO Burgers values in the anchor's published tables (single-anchor cell; weight accordingly)
+Multiscale (AC/CH),Classical PINN,1e-1 to 1e0,AC; P,Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Vanilla-PINN failure/large-error reports on Allen-Cahn/Cahn-Hilliard and multiscale cases
+Multiscale (AC/CH),XPINN/FBPINN,1e-2 to 1e-1,FB; AC; P,Moseley2023FBPINN; Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Decomposition/adaptive-variant values on multiscale cases in the anchors' published tables
+Multiscale (AC/CH),FNO/DeepONet,1e-2 to 1e-1,B,Takamoto2022PDEBench,Operator baselines on multiscale tasks in the anchor's published tables
+Multiscale (AC/CH),PINO,1e-3 to 1e-2,O,Li2024PINO,PINO multiscale operator values (single-anchor cell; weight accordingly)
+Turbulent (NS),Classical PINN,>1e-1,P,Hao2024PINNacleBenchmark,Vanilla-PINN values on Navier-Stokes cases in the anchor's published tables
+Turbulent (NS),XPINN/FBPINN,1e-1 to 1e0,P,Hao2024PINNacleBenchmark,Variant values on Navier-Stokes cases in the anchor's published tables
+Turbulent (NS),FNO/DeepONet,1e-2 to 1e-1,F; B,Li2021FNO; Takamoto2022PDEBench,Data-driven operator values on Navier-Stokes in the anchors' published tables
+Turbulent (NS),PINO,1e-2 to 1e-1,O,Li2024PINO,PINO Kolmogorov-flow values in the anchor's published tables (single-anchor cell; weight accordingly)

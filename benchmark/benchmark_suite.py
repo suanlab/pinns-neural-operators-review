@@ -322,8 +322,20 @@ class SpectralConv2d(nn.Module):
 
 
 class FNO2d(nn.Module):
-    def __init__(self, cin, width=24, m1=12, m2=12, depth=4):
+    """Minimal FNO with domain padding for non-periodic inputs.
+
+    Padding (pad_frac of each spatial dim, cropped after the network) is
+    the standard remedy for non-periodic domains used in the reference FNO
+    implementation. Without it, evaluating at resolutions that are exact
+    power-of-two multiples of the training grid produces spurious
+    near-Nyquist output content (boundary-discontinuity artifact); see
+    diag_nyquist.py / diag_fix.py for the diagnosis.
+    """
+
+    def __init__(self, cin, width=24, m1=12, m2=12, depth=4,
+                 pad_frac=0.125):
         super().__init__()
+        self.pad_frac = pad_frac
         self.lift = nn.Conv2d(cin, width, 1)
         self.spec = nn.ModuleList(
             [SpectralConv2d(width, width, m1, m2) for _ in range(depth)])
@@ -333,10 +345,13 @@ class FNO2d(nn.Module):
                                   nn.Conv2d(64, 1, 1))
 
     def forward(self, x):           # x: (B, cin, H, W)
+        s1, s2 = x.shape[-2], x.shape[-1]
+        p1, p2 = int(s1 * self.pad_frac), int(s2 * self.pad_frac)
+        x = torch.nn.functional.pad(x, (0, p2, 0, p1))
         x = self.lift(x)
         for s, l in zip(self.spec, self.lin):
             x = torch.nn.functional.gelu(s(x) + l(x))
-        return self.proj(x)         # (B, 1, H, W)
+        return self.proj(x)[..., :s1, :s2]   # (B, 1, H, W)
 
 
 class DeepONet(nn.Module):

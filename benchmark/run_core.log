@@ -1,0 +1,32 @@
+device=cuda, smoke=False
+sanity Burgers Cole-Hopf vs IC at t~0: relL2=1.57e-06
+sanity Helmholtz FD(256) vs analytic: relL2=1.83e-03
+
+=== Burgers 1D (nu=0.01/pi) ===
+[Burgers  ] Classical FD   relL2=2.675e-02 (+/-0.0e+00)  train=    0.3s  infer= 270.68ms  resEvals=0.00e+00  params=0  peakMem=0MB
+C:\Python313\Lib\site-packages\torch\autograd\graph.py:882: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\cuda\CublasHandlePool.cpp:370.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[Burgers  ] PINN           relL2=8.981e-02 (+/-3.7e-02)  train=  101.2s  infer=   1.31ms  resEvals=3.28e+07  params=12737  peakMem=57MB
+[Burgers  ] FBPINN-lite    relL2=2.195e-01 (+/-9.7e-02)  train=  169.3s  infer=   1.00ms  resEvals=3.28e+07  params=4740  peakMem=63MB
+generating Burgers operator dataset ...
+[Burgers  ] FNO (120 lab.) relL2=1.270e-02 (+/-6.5e-04)  train=   25.7s  infer=   3.87ms  resEvals=0.00e+00  params=299073  peakMem=169MB
+[Burgers  ] FNO (30 lab.)  relL2=1.405e-02 (+/-9.2e-04)  train=   25.3s  infer=   4.02ms  resEvals=0.00e+00  params=299073  peakMem=164MB
+[Burgers  ] DeepONet (120 lab.) relL2=1.245e-01 (+/-5.0e-03)  train=    7.8s  infer=   0.57ms  resEvals=0.00e+00  params=66433  peakMem=27MB
+[Burgers  ] PINO (30 lab.+res) relL2=1.242e-01 (+/-2.1e-03)  train=   52.8s  infer=   4.78ms  resEvals=1.09e+08  params=299073  peakMem=279MB
+
+=== Darcy 2D (-div(a grad u)=1) ===
+  dataset: 150 FD solves in 1.3s
+[Darcy    ] Classical FD   relL2=1.769e-02 (+/-0.0e+00)  train=    0.0s  infer=   8.71ms  resEvals=0.00e+00  params=0  peakMem=17MB
+[Darcy    ] PINN           relL2=7.553e-01 (+/-1.7e-02)  train=  119.4s  infer=   0.35ms  resEvals=3.28e+07  params=12737  peakMem=79MB
+[Darcy    ] FNO (120 lab.) relL2=1.587e-01 (+/-8.0e-03)  train=   26.9s  infer=   3.60ms  resEvals=0.00e+00  params=335937  peakMem=201MB
+[Darcy    ] FNO (30 lab.)  relL2=2.661e-01 (+/-6.8e-03)  train=   29.3s  infer=   3.88ms  resEvals=0.00e+00  params=335937  peakMem=200MB
+[Darcy    ] DeepONet (120 lab.) relL2=4.577e-01 (+/-1.5e-02)  train=    7.6s  infer=   0.52ms  resEvals=0.00e+00  params=82817  peakMem=29MB
+[Darcy    ] PINO (30 lab.+res) relL2=1.874e-01 (+/-1.1e-02)  train=   56.6s  infer=   3.67ms  resEvals=1.38e+08  params=335937  peakMem=343MB
+
+=== Helmholtz 2D (a1=a2=6, k=1) ===
+[Helmholtz] Classical FD   relL2=7.386e-03 (+/-0.0e+00)  train=    0.0s  infer=  43.11ms  resEvals=0.00e+00  params=0  peakMem=16MB
+[Helmholtz] PINN           relL2=3.535e+00 (+/-1.3e+00)  train=  108.5s  infer=   0.66ms  resEvals=3.28e+07  params=12737  peakMem=80MB
+[Helmholtz] FF-PINN        relL2=2.486e-02 (+/-6.5e-03)  train=  142.6s  infer=   1.01ms  resEvals=3.28e+07  params=13889  peakMem=84MB
+[Helmholtz] FBPINN-lite    relL2=2.601e+00 (+/-7.7e-01)  train=  188.5s  infer=   1.17ms  resEvals=3.28e+07  params=5392  peakMem=174MB
+
+wrote benchmark_results.csv; total wall time 53.2 min

@@ -32,6 +32,25 @@ work that extends beyond the screened core.
 | `title` | Paper title |
 | `venue` | Journal / conference (may be blank for preprints) |
 
+## `error_band_anchors.csv` — Supplementary Table S4
+
+Per-cell anchor mapping for the error-band synthesis table in the paper
+(indicative relative-$L^2$ bands by PDE regime × method family). For each cell:
+the decade band, the anchor studies (citation keys) whose published
+relative-$L^2$ tables the band spans, and a basis note. Cells resting on a
+single anchor (notably the PINO column) are flagged so readers can weight them
+accordingly. Bands are decade ranges of published anchor values — no pooling,
+medians, or confidence intervals.
+
+| Column | Description |
+|---|---|
+| `regime` | PDE complexity regime (row of the paper table) |
+| `method_family` | Method family (column of the paper table) |
+| `band_rel_l2` | Decade band of relative $L^2$ error |
+| `anchor_codes` | Short codes matching the paper table legend |
+| `anchor_bibtex_keys` | Citation keys of the anchor studies |
+| `basis_note` | What the anchors provide for this cell |
+
 ## `complexity_scoring_table.csv` — Supplementary Table S3
 
 The reproducible 1–5 scoring rubric for the

@@ -1,0 +1,25 @@
+preparing datasets ...
+
+=== Burgers (T_sol=100s, T_op=25s) ===
+C:\Python313\Lib\site-packages\torch\autograd\graph.py:882: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\cuda\CublasHandlePool.cpp:370.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[Burgers  ] PINN           relL2=1.329e-01 (+/-2.9e-02)  train=  92.1s  7904 iters @ T=100s
+[Burgers  ] FBPINN-lite    relL2=3.403e-01 (+/-4.6e-02)  train=  82.9s  4726 iters @ T=100s
+[Burgers  ] FNO (120 lab.) relL2=1.297e-02 (+/-9.0e-04)  train=  22.8s  292 epochs @ T=25s
+[Burgers  ] FNO (30 lab.)  relL2=1.432e-02 (+/-1.0e-03)  train=  23.1s  297 epochs @ T=25s
+[Burgers  ] DeepONet (120 lab.) relL2=7.290e-02 (+/-2.6e-03)  train=  22.6s  968 epochs @ T=25s
+[Burgers  ] PINO (30 lab.+res) relL2=1.398e-01 (+/-2.2e-03)  train=  22.9s  142 epochs @ T=25s
+
+=== Darcy ===
+[Darcy    ] PINN           relL2=7.676e-01 (+/-6.4e-03)  train=  90.7s  6701 iters @ T=100s
+[Darcy    ] FNO (120 lab.) relL2=1.602e-01 (+/-8.7e-03)  train=  24.0s  278 epochs @ T=25s
+[Darcy    ] FNO (30 lab.)  relL2=2.680e-01 (+/-5.4e-03)  train=  22.3s  256 epochs @ T=25s
+[Darcy    ] DeepONet (120 lab.) relL2=4.694e-01 (+/-1.9e-02)  train=  23.1s  987 epochs @ T=25s
+[Darcy    ] PINO (30 lab.+res) relL2=1.846e-01 (+/-4.4e-03)  train=  24.0s  132 epochs @ T=25s
+
+=== Helmholtz ===
+[Helmholtz] PINN           relL2=3.313e+00 (+/-1.7e+00)  train=  97.7s  7372 iters @ T=100s
+[Helmholtz] FF-PINN        relL2=3.331e-02 (+/-9.2e-03)  train= 101.3s  5610 iters @ T=100s
+[Helmholtz] FBPINN-lite    relL2=2.265e+00 (+/-4.7e-01)  train=  97.3s  4244 iters @ T=100s
+
+wrote benchmark_results_timematched.csv; total 37.5 min

@@ -1,0 +1,13 @@
+Wrote 3 figures to C:\Users\suanl\Projects\paper\supplementary_repo\benchmark\figures
+  - accuracy_by_method.png
+  - accuracy_vs_cost.png
+  - exp_data_efficiency.png
+  - exp_ood.png
+  - exp_resolution_transfer.png
+  - exp_spectral_bias.png
+  - pino_data_efficiency.png
+  wrote exp_resolution_transfer.png
+  wrote exp_ood.png
+  wrote exp_data_efficiency.png
+  wrote exp_spectral_bias.png
+Done.

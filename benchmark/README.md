@@ -51,13 +51,18 @@ References: Burgers uses the exact Cole–Hopf solution (Gauss–Hermite quadrat
 Darcy uses a 4×-refined finite-difference solution; Helmholtz uses the analytic
 manufactured solution.
 
-## Results (mean relative $L^2$ error)
+## Results (mean relative $L^2$ error, matched-iteration protocol)
 
 | PDE | Classical FD | PINN | FF/FBPINN | FNO (120) | FNO (30) | DeepONet (120) | PINO (30) |
 |---|---|---|---|---|---|---|---|
-| Burgers | 2.7e-2 | 9.0e-2 | 2.2e-1 | **1.9e-2** | 2.3e-2 | 1.2e-1 | 2.0e-1 |
-| Darcy | **1.8e-2** | 7.6e-1 | — | 1.8e-1 | 2.9e-1 | 4.6e-1 | 1.9e-1 |
+| Burgers | 2.7e-2 | 9.0e-2 | 2.2e-1 | **1.3e-2** | 1.4e-2 | 1.2e-1 | 1.2e-1 |
+| Darcy | **1.8e-2** | 7.6e-1 | — | 1.6e-1 | 2.7e-1 | 4.6e-1 | 1.9e-1 |
 | Helmholtz | **7.4e-3** | 3.5e0 | 2.5e-2 (FF) / 2.6e0 (FB) | — | — | — | — |
+
+A second, **matched wall-clock** protocol (`timematched.py`: 100 s per
+solution-level method, 25 s per operator method on the same GPU) is reported in
+`benchmark_results_timematched.csv`; no qualitative conclusion reverses between
+the two protocols.
 
 See [benchmark-findings.md](../docs/benchmark-findings.md) for interpretation.
 
