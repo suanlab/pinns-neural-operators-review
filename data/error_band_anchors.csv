@@ -11,8 +11,8 @@ Nonlinear (Burgers),Classical PINN,1e-2 to 1e-1,P,Hao2024PINNacleBenchmark,Vanil
 Nonlinear (Burgers),XPINN/FBPINN,1e-3 to 1e-2,P; X,Hao2024PINNacleBenchmark; Jagtap2020XPINNs,Decomposition-variant values on Burgers-type cases in the anchors' published tables
 Nonlinear (Burgers),FNO/DeepONet,1e-2 to 1e-1,F; B,Li2021FNO; Takamoto2022PDEBench,Data-driven operator values on Burgers in the anchors' published tables
 Nonlinear (Burgers),PINO,1e-3 to 1e-2,O,Li2024PINO,PINO Burgers values in the anchor's published tables (single-anchor cell; weight accordingly)
-Multiscale (AC/CH),Classical PINN,1e-1 to 1e0,AC; P,Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Vanilla-PINN failure/large-error reports on Allen-Cahn/Cahn-Hilliard and multiscale cases
-Multiscale (AC/CH),XPINN/FBPINN,1e-2 to 1e-1,FB; AC; P,Moseley2023FBPINN; Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Decomposition/adaptive-variant values on multiscale cases in the anchors' published tables
+Multiscale (AC/CH),Classical PINN,1e-1 to 1e0,AD; P,Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Vanilla-PINN failure/large-error reports on Allen-Cahn/Cahn-Hilliard and multiscale cases
+Multiscale (AC/CH),XPINN/FBPINN,1e-2 to 1e-1,FB; AD; P,Moseley2023FBPINN; Wight2021AllenCahnPINN; Hao2024PINNacleBenchmark,Decomposition/adaptive-variant values on multiscale cases in the anchors' published tables
 Multiscale (AC/CH),FNO/DeepONet,1e-2 to 1e-1,B,Takamoto2022PDEBench,Operator baselines on multiscale tasks in the anchor's published tables
 Multiscale (AC/CH),PINO,1e-3 to 1e-2,O,Li2024PINO,PINO multiscale operator values (single-anchor cell; weight accordingly)
 Turbulent (NS),Classical PINN,>1e-1,P,Hao2024PINNacleBenchmark,Vanilla-PINN values on Navier-Stokes cases in the anchor's published tables
