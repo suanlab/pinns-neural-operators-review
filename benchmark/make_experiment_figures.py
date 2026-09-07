@@ -26,11 +26,17 @@ os.makedirs(FIG, exist_ok=True)
 C = {"FNO": "#ff7f0e", "PINO": "#2ca02c", "PINN": "#1f77b4", "FF-PINN": "#d62728"}
 
 
+matplotlib.rcParams["pdf.fonttype"] = 42  # embed TrueType, not Type 3
+
+
 def save(fig, name):
+    """Write a raster copy (for the repo docs) and a vector PDF (for the journal)."""
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, name), dpi=150, bbox_inches="tight")
+    pdf_name = os.path.splitext(name)[0] + ".pdf"
+    fig.savefig(os.path.join(FIG, pdf_name), bbox_inches="tight")
     plt.close(fig)
-    print("  wrote", name)
+    print("  wrote", name, "and", pdf_name)
 
 
 # E1 - resolution transfer
@@ -85,9 +91,9 @@ def fig_e3():
         ax.errorbar(s.n_labeled, s.rel_l2_mean, yerr=s.rel_l2_std,
                     marker="o", capsize=3, color=C[m], label=m)
     ax.set_xscale("log"); ax.set_yscale("log")
-    ax.set_xlabel("Number of labelled training samples", fontsize=11)
+    ax.set_xlabel("Number of labeled training samples", fontsize=11)
     ax.set_ylabel("Relative $L^2$ error", fontsize=11)
-    ax.set_title("E3. Data efficiency: physics residual vs. labelled data (Darcy)",
+    ax.set_title("E3. Data efficiency: physics residual vs. labeled data (Darcy)",
                  fontsize=12, fontweight="bold")
     ax.legend(); ax.grid(which="both", ls=":", alpha=0.4)
     save(fig, "exp_data_efficiency.png")
