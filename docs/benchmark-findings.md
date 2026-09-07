@@ -1,6 +1,7 @@
 # Proof-of-Concept Benchmark: Findings
 
-A small **controlled, equal-budget** experiment that complements the paper's
+A small **controlled** experiment, run under two named budget protocols
+(matched-iteration and matched wall-clock), that complements the paper's
 cross-study synthesis. It is a reproducible sanity check of the method-selection
 guidance — not a method ranking at scale (community suites such as PDEBench and
 PINNacle serve that role).
@@ -21,11 +22,13 @@ regions of the [PDE Complexity Matrix](pde-complexity-matrix.md):
 | Darcy 2D ($-\nabla\cdot(a\nabla u)=1$) | single-instance + operator ($a \mapsto u$) | 4×-refined finite-difference |
 | Helmholtz 2D ($a_1=a_2=6$, $k=1$) | single-instance | analytic |
 
-All solution-level methods share one budget (8,000 Adam iterations, 4,096
-collocation points, cosine decay); all operator methods share another (300 epochs,
-120 or 30 labelled samples). Three seeds; metrics are relative $L^2$ error,
+Under the matched-iteration protocol all solution-level methods share 8,000 Adam
+iterations on 4,096 collocation points (cosine decay) and all operator methods
+share 300 epochs (120 or 30 labeled samples); under the matched wall-clock
+protocol (`timematched.py`) every solution-level method gets 100 s and every
+operator method 25 s on the same GPU. Three seeds; metrics are relative $L^2$ error,
 training/inference time, residual evaluations, parameter count, and peak GPU
-memory. The full run completes in under one hour on a single consumer GPU
+memory. Both protocol runs together take about 90 minutes on a single consumer GPU
 (RTX 3060).
 
 ## Headline figures
@@ -44,12 +47,13 @@ training-time floor since it has no training phase):
 
 ![PINO data efficiency](../benchmark/figures/pino_data_efficiency.png)
 
-## Four findings
+## Five findings
 
 1. **Classical solvers win single-instance forward problems.** Finite difference
    is the most accurate and cheapest option on every single-instance forward task
-   tested — confirming that the case for neural solvers rests on inverse problems,
-   high dimensions, and many-query amortization, not on forward-solve speed.
+   tested — consistent with the view that the case for neural solvers rests on
+   inverse problems, high dimensions, and many-query amortization, not on
+   forward-solve speed.
 
 2. **Failure modes follow the Complexity Matrix, and remedies are
    mechanism-specific.** On high-spectral-complexity Helmholtz, the vanilla PINN
@@ -60,17 +64,24 @@ training-time floor since it has no training phase):
 
 3. **Operators amortize as expected.** Training costs tens of seconds but inference
    runs in milliseconds per unseen instance; FNO degrades only mildly when the
-   labelled set shrinks from 120 to 30 on Burgers ($1.9\times10^{-2} \to
-   2.3\times10^{-2}$).
+   labeled set shrinks from 120 to 30 on Burgers ($1.3\times10^{-2} \to
+   1.4\times10^{-2}$), though not on Darcy ($1.6\times10^{-1} \to 2.7\times10^{-1}$).
 
 4. **Physics regularization is regime-dependent.** On **Darcy**, PINO trained with
-   only 30 labelled samples ($1.9\times10^{-1}$) matches an FNO trained with 120
-   ($1.8\times10^{-1}$), versus $2.9\times10^{-1}$ for the data-matched FNO — the
-   residual substitutes for roughly a 4× larger dataset. On **Burgers**, where the
-   finite-difference residual is inaccurate near the under-resolved shock, the same
-   construction *hurts*, leaving PINO ($2.0\times10^{-1}$) an order of magnitude
-   behind the data-only FNO ($2.3\times10^{-2}$). **The value of hybrid training is
-   bounded by the quality of the discretized residual.**
+   only 30 labeled samples ($1.9\times10^{-1}$) clearly outperforms the data-matched
+   FNO ($2.7\times10^{-1}$) and approaches an FNO trained with 120
+   ($1.6\times10^{-1}$); the data-efficiency sweep (E3) places the equivalence at
+   roughly 2× labeled data. On **Burgers**, the same construction *hurts*, leaving
+   PINO ($1.2\times10^{-1}$) an order of magnitude behind the data-only FNO
+   ($1.3\times10^{-2}$) — most plausibly because the finite-difference residual is
+   inaccurate near the under-resolved shock (not isolated experimentally). The value
+   of hybrid training thus appears bounded by the quality of the discretized residual.
+
+5. **Conclusions are protocol-robust.** Under matched wall-clock (PINO ~132 epochs
+   vs FNO ~280 in the same 25 s) no qualitative conclusion reverses: Darcy PINO
+   stays at $1.8\times10^{-1}$, FF-PINN keeps its two-orders advantage on
+   Helmholtz; only DeepONet improves materially (cheap epochs). See
+   `benchmark_results_timematched.csv`.
 
 ## Extended experiments
 
@@ -97,13 +108,14 @@ resolution generalization; PINO is uniformly more accurate.
 **E2 — Out-of-distribution generalization.** Trained only on in-distribution
 coefficient fields, both operators are robust to a shorter correlation length but
 degrade on a longer one and **collapse** under a higher-contrast distribution
-(rel. error ≈ 0.9). PINO is uniformly but only modestly more robust — physics
-regularization mitigates, does not solve, distribution shift.
+(rel. error ≈ 0.9). PINO is more robust in the milder shifts but indistinguishable from FNO (within
+seed variation) under the high-contrast shift — physics regularization mitigates,
+but does not solve, distribution shift.
 
 ![OOD](../benchmark/figures/exp_ood.png)
 
-**E3 — Data efficiency.** Sweeping labelled samples 15→240 gives clean power-law
-curves; the PINO residual is worth roughly **2× labelled data** (PINO@60 = 0.169 ≈ FNO@120 = 0.166;
+**E3 — Data efficiency.** Sweeping labeled samples 15→240 gives monotone,
+roughly power-law curves; the PINO residual is worth roughly **2× labeled data** (PINO@60 = 0.169 ≈ FNO@120 = 0.166;
 PINO@120 ≈ FNO@240).
 
 ![Data efficiency](../benchmark/figures/exp_data_efficiency.png)
